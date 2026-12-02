@@ -1,0 +1,164 @@
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --muted: #777777;
+  --lime: #ccff00;
+  --font: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --hand: "Caveat", cursive;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+mark { background: var(--lime); color: inherit; padding: 0 0.12em; }
+
+/* Navigasi */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+.logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.04em; }
+
+/* Tombol (link bergaya tombol atau button biasa) */
+.btn, button {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.btn:hover, button:hover { transform: translateY(-2px); background: var(--lime); }
+.btn:active, button:active { transform: translateY(0); }
+.btn.dark { background: var(--ink); color: var(--bg); }
+.btn.dark:hover { background: var(--lime); color: var(--ink); }
+.btn.lime { background: var(--lime); border-color: var(--lime); }
+.btn.lime:hover { background: var(--bg); }
+
+/* Efek gelombang air */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.3;
+  transform: scale(0);
+  animation: gelombang 0.7s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes gelombang { to { transform: scale(1); opacity: 0; } }
+
+/* Teks umum */
+.kicker {
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Halaman project */
+.page {
+  max-width: 560px;
+  min-height: 80vh;
+  margin: 0 auto;
+  padding: 8rem 1.5rem 5rem;
+  text-align: center;
+}
+.page > * { animation: naik 0.6s ease both; }
+@keyframes naik { from { opacity: 0; transform: translateY(12px); } }
+
+.judul {
+  margin: 0.5rem 0 2.5rem;
+  font-size: clamp(3rem, 14vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Input */
+input {
+  width: 100%;
+  font: inherit;
+  text-align: center;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  transition: box-shadow 0.2s;
+}
+input:focus { outline: none; box-shadow: 0 0 0 3px var(--lime); }
+
+/* Footer */
+.foot {
+  padding: 6rem 1.5rem 2rem;
+  text-align: center;
+  background: var(--ink);
+  color: var(--bg);
+}
+.foot.mini { padding: 3rem 1.5rem 1.5rem; }
+.foot.mini .copy { margin-top: 2.5rem; }
+
+.big {
+  margin-bottom: 2.5rem;
+  font-size: clamp(2.5rem, 10vw, 7rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 3rem 0 4rem;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+.social a { border-bottom: 1px solid currentColor; transition: color 0.2s; }
+.social a:hover { color: var(--lime); }
+.copy { font-family: var(--mono); font-size: 0.75rem; color: #888888; }
+
+/* Muncul saat di-scroll */
+.reveal.siap {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.siap.show { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
