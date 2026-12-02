@@ -5,7 +5,6 @@
   --lime: #ccff00;
   --font: "Space Grotesk", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
-  --hand: "Caveat", cursive;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,7 +36,7 @@ mark { background: var(--lime); color: inherit; padding: 0 0.12em; }
 }
 .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.04em; }
 
-/* Tombol (link bergaya tombol atau button biasa) */
+/* Tombol */
 .btn, button {
   position: relative;
   overflow: hidden;
@@ -127,27 +126,6 @@ input:focus { outline: none; box-shadow: 0 0 0 3px var(--lime); }
 }
 .foot.mini { padding: 3rem 1.5rem 1.5rem; }
 .foot.mini .copy { margin-top: 2.5rem; }
-
-.big {
-  margin-bottom: 2.5rem;
-  font-size: clamp(2.5rem, 10vw, 7rem);
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 0.95;
-  text-transform: uppercase;
-  color: var(--lime);
-}
-.social {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-  margin: 3rem 0 4rem;
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  text-transform: uppercase;
-}
-.social a { border-bottom: 1px solid currentColor; transition: color 0.2s; }
-.social a:hover { color: var(--lime); }
 .copy { font-family: var(--mono); font-size: 0.75rem; color: #888888; }
 
 /* Muncul saat di-scroll */
@@ -160,5 +138,5 @@ input:focus { outline: none; box-shadow: 0 0 0 3px var(--lime); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { animation: none !important; transition: none !important; }
+  .reveal.siap, .page > * { animation: none; transition: none; }
 }

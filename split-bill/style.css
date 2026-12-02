@@ -1,0 +1,34 @@
+label {
+  display: block;
+  margin-bottom: 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+label input {
+  margin-top: 0.5rem;
+  font-family: var(--font);
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#hitung { margin-top: 0.5rem; }
+
+#hasil {
+  margin-top: 2.5rem;
+  padding: 2rem 1.5rem;
+  background: var(--lime);
+  border: 1px solid var(--ink);
+  animation: naik 0.5s ease both;
+}
+#hasil .kicker { margin-bottom: 0.5rem; color: var(--ink); }
+#hasil .angka {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
