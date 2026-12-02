@@ -33,7 +33,7 @@ if ("IntersectionObserver" in window) {
   });
 }
 
-// Lingkaran lime mengikuti kursor dengan gerak halus
+// Lingkaran lime di hero mengikuti kursor
 const hero = document.querySelector(".hero");
 const blob = document.getElementById("blob");
 
@@ -56,3 +56,14 @@ if (hero && blob) {
   }
   gerak();
 }
+
+// Lime di daftar project melebar dari titik masuk kursor
+document.querySelectorAll(".list a").forEach((a) => {
+  const atur = (e) => {
+    const r = a.getBoundingClientRect();
+    a.style.setProperty("--x", e.clientX - r.left + "px");
+    a.style.setProperty("--y", e.clientY - r.top + "px");
+  };
+  a.addEventListener("mouseenter", atur);
+  a.addEventListener("mouseleave", atur);
+});

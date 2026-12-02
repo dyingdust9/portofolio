@@ -1,3 +1,5 @@
+html { scroll-padding-top: 4.5rem; }
+
 /* Hero */
 .hero {
   position: relative;
@@ -163,16 +165,18 @@
   gap: 1rem;
   padding: 1.8rem 1rem;
 }
+/* Lime melebar bulat dari titik kursor, seperti tetesan air */
 .list a::before {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--lime);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.4s ease;
+  clip-path: circle(0% at var(--x, 0%) var(--y, 50%));
+  transition: clip-path 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.list a:hover::before { transform: scaleX(1); }
+.list a:hover::before {
+  clip-path: circle(150% at var(--x, 0%) var(--y, 50%));
+}
 .list a > * { position: relative; }
 
 .num { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
